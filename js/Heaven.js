@@ -246,7 +246,7 @@ function abrirSimulacaoApoio() {
             </fieldset>
             <button class="continuar" type="submit">Continuar para simulação</button>
         </form>
-        <p class="aviso">Simulação demonstrativa: nenhum pagamento será realizado e nenhum dado financeiro será solicitado.</p>
+        <p class="aviso">Simulação demonstrativa: nenhum pagamento será realizado.</p>
         <p id="resultadoApoio" class="resultado" role="status" aria-live="polite" hidden></p>
         <button class="fechar" id="fecharApoio" type="button">Fechar esta aba</button>
     </main>
@@ -257,7 +257,7 @@ function abrirSimulacaoApoio() {
             evento.preventDefault();
             const dados = new FormData(formApoio);
             const valor = Number(dados.get('valor')).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
-            resultadoApoio.textContent = 'Obrigado, ' + dados.get('nome').trim() + '! Esta foi uma simulação de apoio de ' + valor + ' via ' + dados.get('metodo') + '. Nenhum pagamento foi realizado.';
+            resultadoApoio.textContent = 'Obrigado, ' + dados.get('nome').trim() + '! Apenas uma Simulção de: ' + valor + ' via ' + dados.get('metodo') + '. Nenhum pagamento foi realizado.';
             resultadoApoio.hidden = false;
         });
         document.getElementById('fecharApoio').addEventListener('click', () => window.close());
